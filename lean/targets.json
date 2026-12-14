@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "77a11e6329ac77bb90cc4e7bec9f84e901ed1b1928a6818b8f54e97fa953d576",
-      "source": {
-        "revision": "decc34690bdea4227d9a588b9971722a473318b8",
-        "path": "README.md",
-        "sha256": "c0d4b4f30fb8274389c60deb029296523f5a97aac40c43baaea2dba0d3572cae",
-        "authors": [
-          "Christoph Koutschan",
-          "Christian Krattenthaler",
-          "Michael J. Schlosser"
-        ],
-        "locator": "Section Seven, page twenty-two, the second identity of Conjecture Thirteen, Equation Seven dot Twenty.",
-        "prior_credit": "The three authors prove the base evaluation and several fixed-parameter cases in Theorem Twelve, as identified in the remark following Conjecture Thirteen."
-      },
       "reading": {
         "en": {
           "statement": "For a rational upper argument $a$ and an integer lower index $p$, use the generalized binomial coefficient\n\n$$\n\\binom{a}{p}=\n\\begin{cases}\n\\displaystyle\\frac{\\prod_{k=0}^{p-1}(a-k)}{p!}, & p\\ge 0,\\\\[4pt]\n0, & p<0.\n\\end{cases}\n$$\n\nFor integer shifts $\\alpha,\\beta,\\gamma,\\delta$, define the determinant\n\n$$\nE_{\\alpha,\\beta,\\gamma,\\delta}(n)=\n\\det_{0\\le i,j<n}\\!\\left[\n 3^{i+\\beta}\\binom{i+3j+\\gamma}{3j+\\alpha}\n +\\binom{-i+3j+\\delta}{3j+\\alpha}\n\\right].\n$$\n\nWrite $\\Gamma$ for the Euler gamma function. For the nonnegative integer $x$ and an integer $m$, define\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3\\,\\Gamma(i)\\Gamma(4i-3)\\Gamma(4i-2)}\n{2\\,\\Gamma(3i-2)^2\\Gamma(3i-1)},\n\\qquad\n\\mu_m(x)=\n\\begin{cases}\n2, & 3\\mid (x-m),\\\\\n1, & 3\\nmid (x-m).\n\\end{cases}\n$$\n\nShow that for every nonnegative integer $x$ and every positive integer $n$ with $n\\ge x$,\n\n$$\nE_{1,x,1-x,1-3x}(n)=\n2\\mu_2(x)\\Xi(x)(-1)^{\\left\\lfloor (x+2)/3\\right\\rfloor}\n\\prod_{i=1}^{n}\n\\frac{2^{i-2}\\Gamma(4i-1)\\Gamma(i/3)}\n{3\\,\\Gamma(3i-1)\\Gamma(4i/3)}.\n$$\n\nEmpty products are $1$. All gamma arguments appearing in the products are positive. To express the same identity over $\\mathbb{Q}$, use $\\Gamma(k)=(k-1)!$ for positive integers $k$ and $\\Gamma(a+i)/\\Gamma(a)=(a)_i$ for $a>0$ and $i\\ge 0$, where $(a)_i=\\prod_{h=0}^{i-1}(a+h)$. Thus\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3(i-1)!(4i-4)!(4i-3)!}\n{2\\bigl((3i-3)!\\bigr)^2(3i-2)!}.\n$$\n\nThe rational factor in the product indexed from one to the order of the determinant is\n\n$$\n\\frac{2^{i-2}(4i-2)!}{3(3i-2)!\\,(i/3)_i}.\n$$",
@@ -37,7 +23,45 @@
           "title": "底数为三的移位行列式的第二个乘积公式猜想",
           "value": "这一猜想为一整族以三为底数的移位二项式行列式给出显式乘积，并推广论文中已经证明的固定参数求值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "x=0、x=1 时 Ξ 为空积。n=1 时主乘积唯一一项使用 2 的负一次幂，允许 x=0 或 1。n=x≥1 整条边界都在题域内。若扩至 n=0，唯一满足 n≥x 的配对是 (0,0)，空行列式为 1，右侧为 2。",
+        "correspondence": {
+          "conclusion": "E 的四个移位依次为 1、x、1−x、1−3x。等式右端为 2μ₂(x)Ξ(x) 乘以由 ⌊(x+2)/3⌋ 决定的符号，再乘 i 从 1 到 n 的闭式因子。 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "correspondence": "Ξ 中所有伽马值都在正整数处，逐项换成阶乘。主乘积中 Γ(4i/3)/Γ(i/3) 正好是 (i/3)ᵢ，因为 4i/3=i/3+i。每个分母非零，等式两边均为有理数，向实数的嵌入保持并反映等式。",
+          "definitions": "第 1 页 (1.2) 定义广义二项式，第 2 页定义 Pochhammer 升阶乘，第 20 页定义以 3 为底的四位移行列式，第 22 页定义两个前因子。目标用整数表示矩阵中的移位和下标，矩阵和乘积都取有理数值。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "hypotheses": "对每个非负整数 x 和每个正整数阶数 n，取 n≥x。论文共用引导语只明写 n≥x，冻结 README 第 69 行说明正阶口径及零阶冲突。目标将两个独立的界写成 1≤n 和 x≤n。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22",
+          "reviewer": "site-review-f6eaHNgT6ZP4jk0OXZ95JcanOzlZLb_dv5otlMItfyg",
+          "scope": "审计覆盖固定版本的 (7.20) 及其全部定义、量词和归功。作者同页另列 (7.19)、(7.21)，本题定位于中间的参数族。对 Lean 文件作静态类型和数学对应核对，并以少量精确有理数例核对边界。 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://arxiv.org/pdf/2401.08481v1#page=33",
+          "source_statement": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 的预印本 arXiv:2401.08481v1（2024 年 1 月 16 日），第 7 节第 22 页，猜想 13 的第二条等式 (7.20)。该页同时给出 Ξ(x)、μₘ(x) 和共同的量词。正文页码与 PDF 页码一致。 https://arxiv.org/pdf/2401.08481v1#page=22"
+        },
+        "dependencies": "固定 Target 仅导入 Mathlib，使用 Finset.range、Nat.factorial、Fin、Matrix.det、有理数的整数幂及自然数除法。由原式到目标的数学对应使用伽马递推、整数处伽马值及有理数向实数的单射。论文定理 12 为若干固定参数提供先前结果。",
+        "domains": "量词取 x,n∈ℕ。一般行列式的四个位移、广义二项式的下标及两个底数的可能负幂均以整数运算解释。二项式上参数在目标所需的每一处都是整数，嵌入 ℚ 后计算；README 还给出其有理上参数定义。行列式和乘积在 ℚ 中。",
+        "evidence": {
+          "audit_sha256": "144abf03e0b405265006c66dd4bce1d7890e54c8df141216e69c154610e86ccf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0c8bcbf759da9a8fc1fbc5bce77c0702b6a52427fb50de56d934c19205186cdc"
+        },
+        "nonvacuity": "例如 (x,n)=(0,1) 时两边都是 2，(1,1) 时都是 −2，(2,2) 时都是 −180。每个 x≥0 均可取 n=max(1,x)，故每个参数的阶数范围非空。",
+        "preparer": "site-publication-decc34690bdea4227d9a588b9971722a473318b8",
+        "reviewer": "site-review-f6eaHNgT6ZP4jk0OXZ95JcanOzlZLb_dv5otlMItfyg",
+        "source_sha256": "c0d4b4f30fb8274389c60deb029296523f5a97aac40c43baaea2dba0d3572cae",
+        "target_digest": "77a11e6329ac77bb90cc4e7bec9f84e901ed1b1928a6818b8f54e97fa953d576"
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Section Seven, page twenty-two, the second identity of Conjecture Thirteen, Equation Seven dot Twenty.",
+        "path": "README.md",
+        "prior_credit": "The three authors prove the base evaluation and several fixed-parameter cases in Theorem Twelve, as identified in the remark following Conjecture Thirteen.",
+        "revision": "decc34690bdea4227d9a588b9971722a473318b8",
+        "sha256": "c0d4b4f30fb8274389c60deb029296523f5a97aac40c43baaea2dba0d3572cae"
+      },
+      "state": "ready",
+      "target_digest": "77a11e6329ac77bb90cc4e7bec9f84e901ed1b1928a6818b8f54e97fa953d576"
     }
   }
 }
