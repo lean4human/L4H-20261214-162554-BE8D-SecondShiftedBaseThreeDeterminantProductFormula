@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=0 时空积除以 0! 得 1。p<0 时得 0。p>0 而上参数为负时仍使用降阶乘，p>0 且 0≤a<p 时乘积含零。",
+      "clause": "generalized-binomial",
+      "conclusion": "README 给出有理上参数定义。Target 实现其在整数上参数上的限制，覆盖一般 E 和公式 (7.20) 的全部实际调用。",
+      "definitions": "p≥0 时 p.toNat 等于 p，Finset.range 枚举 0 至 p−1，故乘积除以 p! 就是原文 (1.2)。p<0 时函数在转为自然数之前直接返回 0。",
+      "dependencies": "Finset.range、Int.toNat、Nat.factorial 和整数到有理数的强制转换。",
+      "hypotheses": "降阶乘因子在有理数中计算。任何自然数阶乘都为正，可合法作分母。负整数上参数仍按该乘积计算。",
+      "nonvacuity": "(x,n)=(1,1) 时两个上参数分别是 0 和 −2，下标为 1，所得唯一矩阵项为 3·0−2=−2。",
+      "quantifiers": "目标的局部函数接受任意整数 a 和 p。代入一般 E 定义时，上参数为 i+3j+γ 或 −i+3j+δ，均为整数。下标 3j+α 同样为整数。",
+      "scope_and_credit": "README 第 5 至 13 行和 Target 第 4 至 8 行逐字命中。原文第 1 页 (1.2) 及其脚注确认作者在此采用的广义二项式约定。 https://arxiv.org/pdf/2401.08481v1#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时行列式就是唯一矩阵项。一般局部行列式函数也能表示空矩阵，正式量词排除零阶。",
+      "clause": "shifted-determinant",
+      "conclusion": "列步长 3、第一项的权重、第二项的负行指标、两项之间的加号和行列按 0 起算均与 §7 的 E 定义一致。",
+      "definitions": "row=i，column=3j。目标的第一项为 3^(i+β)·C(i+3j+γ,3j+α)，第二项为 C(−i+3j+δ,3j+α)，最后取有理矩阵的行列式。",
+      "dependencies": "Fin n 的编号、Matrix.of、Matrix.det 及 ℚ 上的整数幂和广义二项式。",
+      "hypotheses": "索引先进入整数运算，再计算正负位移。以 3 为底的整数幂具有有理数值，即使一般 β 使 i+β 为负。",
+      "nonvacuity": "取 x=0、n=1 和位移 (1,0,1,1)，矩阵项是 1·C(1,1)+C(1,1)=2。",
+      "quantifiers": "α、β、γ、δ 为整数，n 为自然数。Fin n 的行列索引各自跑遍 0 至 n−1。",
+      "scope_and_credit": "README 第 15 至 23 行和 Target 第 9 至 15 行逐字命中。E 定义出自第 20 页第 7 节。 https://arxiv.org/pdf/2401.08481v1#page=20",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 和 x=1 时 x−1 在自然数中均为 0，得到空积 1。x=2 时只有 i=2 一项。",
+      "clause": "xi-prefactor",
+      "conclusion": "Lean 重建原文 Γ 乘积的每个有理因子，保留从 2 起的端点、分母平方及常数 3 和 2 的位置。",
+      "definitions": "原文 Ξ 分子为 3Γ(i)Γ(4i−3)Γ(4i−2)，分母为 2Γ(3i−2)²Γ(3i−1)。用 Γ(t)=(t−1)! 依次得到 (i−1)!、(4i−4)!、(4i−3)!、(3i−3)! 的平方及 (3i−2)!。",
+      "dependencies": "伽马函数的正整数取值公式、Finset.range、Nat.factorial 和自然数截断减法。",
+      "hypotheses": "从 i≥2 得所有伽马自变量为正整数，阶乘下标中的自然数减法与通常的整数减法一致。分母是正阶乘的乘积乘以 2。",
+      "nonvacuity": "Ξ(2)=3·1!·4!·5!/(2·(3!)²·4!)=5，Ξ(3)=84。",
+      "quantifiers": "x∈ℕ，k 满足 0≤k<x−1 的自然数范围，i=k+2。x≥2 时恰好枚举 2≤i≤x。",
+      "scope_and_credit": "README 第 51 至 55 行和 Target 第 18 至 24 行逐字命中。README 第 28 至 30 行给出第 22 页原 Ξ 公式。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0、1 时被除数分别是 −2、−1，均走取 1 的分支。x=2 时被除数为 0，走取 2 的分支。",
+      "clause": "residue-multiplier",
+      "conclusion": "保存 (7.20) 所用的 μ₂。其值在 x≡2 模 3 时为 2，其余为 1。",
+      "definitions": "目标先把 x 转为 ℤ，再以整数整除判定 3∣x−2。真支取 2，假支取 1，结果进入有理数。",
+      "dependencies": "整数整除、Int 中的减法和有理数常量。",
+      "hypotheses": "整式 x−2 可为负。采用整数减法保留其同余类，3∣x−2 等价于 x≡2 模 3。",
+      "nonvacuity": "允许的配对 (0,1) 和 (2,2) 分别触发两个分支。",
+      "quantifiers": "原文先用任意整数 m 定义 μₘ(x)，本式固定 m=2。所有非负整数 x 均用于判定。",
+      "scope_and_credit": "README 第 31 至 36 行和 Target 第 25 至 26 行逐字命中。μ 的通用定义及 m=2 的选取都在第 22 页。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "count=0 的定义为空积 1。主乘积最小的调用为 i=1，结果为 1/3。",
+      "clause": "rising-factorial",
+      "conclusion": "Lean 的 risingFactorial 与论文的 Pochhammer 符号相符，供 Γ(4i/3)/Γ(i/3) 的精确换写。",
+      "definitions": "乘积逐项取 a+k，其中 k 从 0 到 count−1。这正是 (a)₍count₎。对 a>0 反复使用 Γ(a+1)=aΓ(a) 即得 Γ(a+count)/Γ(a)=(a)₍count₎。",
+      "dependencies": "Finset.range、有理数加法和伽马递推。",
+      "hypotheses": "目标中的 a=i/3 在有理数中作除法且为正，每个 a+k 也为正。换写伽马比时各处均可相除。",
+      "nonvacuity": "i=2 时 (2/3)₂=(2/3)(5/3)=10/9，显示取有理分数起点并逐项增加整数。",
+      "quantifiers": "局部函数定义于 a∈ℚ 和任意自然数 count。主乘积传入 a=i/3、count=i，每个 i≥1。",
+      "scope_and_credit": "README 第 49 行的升阶乘定义和 Target 第 16 至 17 行逐字命中。原作者在第 2 页第 1 节定义 Pochhammer 符号。 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i=1 时保留指数 −1，因子是 (1/2)·2!/(3·1!·(1/3))=1。n=0 时此函数为空积，量词保障正式目标中 n≥1。",
+      "clause": "main-product",
+      "conclusion": "每个 Lean 因子精确等于 (7.20) 的伽马因子，范围也完全一致。自然数除法只用于最终的符号指数，升阶乘起点用有理数除法。",
+      "definitions": "将 Γ(4i−1) 与 Γ(3i−1) 分别换成 (4i−2)! 和 (3i−2)!。由于 4i/3=i/3+i，剩下的 Γ(i/3)/Γ(4i/3) 等于 1/(i/3)ᵢ，因子中的 3 仍在分母。",
+      "dependencies": "有理数整数幂、正整数处的伽马值、升阶乘和 Finset.range。",
+      "hypotheses": "i≥1 时阶乘下标 4i−2、3i−2 均非负，所有伽马自变量正，分母的阶乘和升阶乘正。先把 i 转为 ℤ 再减 2。",
+      "nonvacuity": "i=2 的因子为 9，所以 n=2 的主乘积为 9。",
+      "quantifiers": "对任意 n∈ℕ，k 从 0 至 n−1，i=k+1，从而主乘积恰遍历 1≤i≤n。",
+      "scope_and_credit": "README 第 57 至 61 行和 Target 第 27 至 31 行逐字命中。源式为第 22 页 (7.20)。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 允许任意 n≥1，x=n≥1 也允许。若将原文引导语逐字扩到 n=0，只会增加 (0,0)。此时 Ξ=μ₂=1，符号为 1，主乘积为 1，得到 1=2 的冲突。",
+      "clause": "parameter-and-order",
+      "conclusion": "在冻结所声明的正阶解释下，两条 Lean 前提合起来就是 n≥max(1,x)。x=n 的等号允许，n≥3 的范围只属于相关比例式。",
+      "definitions": "自然数包含 0。阶数是矩阵的自然数维度，1≤n 表示正阶。",
+      "dependencies": "Fin n 的尺寸、自然数序、空行列式和空乘积约定。",
+      "hypotheses": "原文共用量词为 “for all non-negative integers x and for all n ≥ x”。冻结 README 第 69 行把 n 置于正阶行列式语境。定理 12 的求值以 n≥1 开头，页 22 的相关比例式另有自己的 n≥3 范围。",
+      "nonvacuity": "任意 x 可取 n=max(1,x)。例如 (0,1)、(1,1)、(2,2) 分别覆盖 x=0、最小正阶的相等边界和模 3 乘子为 2 的相等边界。",
+      "quantifiers": "目标依次全称量化自然数 x 和 n，以两个蕴含要求 1≤n 与 x≤n。与每个非负整数 x 和每个正整数 n≥x 一一对应。",
+      "scope_and_credit": "README 第 39 行和 Target 第 32 行逐字命中。正阶解释见 README 第 69 行，原文语境见第 21 至 22 页。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时符号为 +1，x=1、2、3 时为 −1，x=4 时变回 +1。一般写 x=3q+r，r=0 时指数为 q，r=1、2 时为 q+1。",
+      "clause": "product-identity",
+      "conclusion": "原式左右两边在嵌入实数后分别等于目标两边。嵌入的单射性给出等式双向等价。负一的指数为 ⌊(x+2)/3⌋，前因子 2 的位置不变。",
+      "definitions": "目标左端的位移元组按 E 定义的次序为 (1,x,1−x,1−3x)。右端乘以常数 2、μ₂(x)、Ξ(x)、负一的自然数幂和主乘积。",
+      "dependencies": "整数位移、自然数整除、ℚ 上的幂与行列式及有理数到实数的单射。",
+      "hypotheses": "x 保持为自然数来计算 (x+2)/3 的向下取整，转为整数之后才计算两个可为负的位移。伽马各项已依前述公式换写且无零分母。",
+      "nonvacuity": "(x,n)=(2,2) 的矩阵两行为 (−14,5) 和 (−6,15)，行列式 −180，右侧为 2·2·5·(−1)·9=−180。",
+      "quantifiers": "在所有 x≥0、n≥1 且 n≥x 的配对上，要求同一有理数等式成立。",
+      "scope_and_credit": "README 第 41 至 47 行和 Target 第 33 至 34 行逐字命中。等式出自 Koutschan、Krattenthaler 和 Schlosser 第 22 页的 (7.20)。 https://arxiv.org/pdf/2401.08481v1#page=22",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0c8bcbf759da9a8fc1fbc5bce77c0702b6a52427fb50de56d934c19205186cdc",
+  "repository": "lean4human/L4H-20261214-162554-BE8D-SecondShiftedBaseThreeDeterminantProductFormula",
+  "reviewer_operation": "site-review-f6eaHNgT6ZP4jk0OXZ95JcanOzlZLb_dv5otlMItfyg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "本题号为 L4H-20261214-162554-BE8D-SecondShiftedBaseThreeDeterminantProductFormula。管理登记与审查坐标给出修订 1，冻结源提交 decc34690bdea4227d9a588b9971722a473318b8。审查 HTTP 200 信封正文与 review-context.json 一致。README 的标题、正文、来源和假设与实施请求逐字一致。英文和中文的标题、正文、来源、假设在实施请求与管理登记中分别相同。冻结 Target、实施目录的 Target、请求与登记解码所得的 Lean 文本四者逐字节一致，均保留末尾换行。目标 SHA-256 为 77a11e6329ac77bb90cc4e7bec9f84e901ed1b1928a6818b8f54e97fa953d576，与审查坐标一致。固定 PDF 的 SHA-256 为 f1bd33af962b111ecadffa49a910cfe5acb3d95b79b5174c735f8104ef8f4d9b，与来源身份记录相符。\n\n原文第 22 页猜想 13 的共同引导语写作 “Then, for all non-negative integers x and for all n ≥ x, we have”。全文第 20 页定义 E，第 1 页 (1.2) 定义二项式，第 2 页定义升阶乘，第 22 页定义 Ξ 和 μ 并列出三个求值。本题覆盖其中第二式的四个移位、两个参数的全部范围、常数 2、同余乘子、Ξ、符号及从 1 到 n 的逐项因子。原引导语省略 n>0。冻结文本明确承接 §7 的正阶求值语境，定理 12 先声明 n≥1。若使用空行列式约定并将 n≥x 扩到零阶，新增的唯一配对 (0,0) 使左侧为 1、右侧为 2。审批判断针对 README 已明示的正阶解释。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22\n\n原文中 Ξ 的伽马参数都是正整数。主乘积的整数伽马参数直接换成阶乘，另两个伽马参数相差正整数 i，通过 Γ(i/3+i)/Γ(i/3)=(i/3)ᵢ 消去。两个乘积的分母逐项严格为正。广义二项式在本题条目中只接收整数上参数，负上参数仍按降阶乘求值。两边都是有理数，故这一代数换写保存原等式。边界的有理数核算得到 (0,1) 为 2、(1,1) 为 −2、(1,2) 为 −18、(2,2) 为 −180、(3,3) 为 −120960。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=2 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=22\n\n论文首页署名 C. Koutschan、C. Krattenthaler、M. J. Schlosser。README、两种登记语言、targetRegistration.authors 和 original-conjecture 的 proposers 对应同三位作者。第一条文献定位 (7.20) 并登记 2024 年，后三条依次定位第 20 页 E、第 1 页 (1.2)、第 21 至 22 页定理 12 与猜想后备注。Di Francesco 的二十顶点行列式是研究动机，第二个移位底数三乘积猜想的归功落在这篇论文的三位作者。 https://arxiv.org/pdf/2401.08481v1#page=1 https://arxiv.org/pdf/2401.08481v1#page=20 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22\n\n定理 12 的 (7.7) 是 x=0 的全体正阶求值。(7.10)、(7.14)、(7.15) 在 n≥3 时把 x=1、2、3 的行列式分别化成 x=0 基准的 −1、−10、−84 倍，与 2μ₂(x)Ξ(x) 和符号给出的相对系数一致。这落实了登记中的固定参数先前贡献。作者在第 21 页把含 x 的三族列作猜想，在第 33 页第 11 节将猜想 13 列在当时仍未解决的闭式求值中。这里的 (7.20) 有独立的 E 参数族和乘积，邻式 (7.19)、(7.21) 的位移和因子各异。同论文固定团队档案的 (10.10) 至 (10.12) 谈的是底数四的 G 行列式比例。所给实施目录仅提供此题的 Target 和出版请求，完整 (7.20) 的解答归功无随附证据。判断截至固定材料。 https://arxiv.org/pdf/2401.08481v1#page=21 https://arxiv.org/pdf/2401.08481v1#page=22 https://arxiv.org/pdf/2401.08481v1#page=33\n\n格式与 Ateş 问题 7.3 的参考 evidence 及 Daugherty 猜想 6.2 的实际接受请求逐层核对。后者的固定请求收到 HTTP 200，后续读回状态为 submitted，披露记录为 accepted。去掉 agentDisclosure 后按键排序并紧凑序列化的请求 SHA-256 为 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383，与披露回执一致。本件沿用其 review_scope、双语的三个纯文字 reading 字段、逐字引文对及 supported、matches 审计结构。所有 excerpt 和 lean_fragment 分别在冻结 README、Target 中逐字节命中。该历史回执用来确认格式，本件为静态审计证据。",
+  "source_digest": "c0d4b4f30fb8274389c60deb029296523f5a97aac40c43baaea2dba0d3572cae",
+  "target_id": "proposition"
+}
