@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-162554-BE8D-SecondShiftedBaseThreeDeterminantProductFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "77a11e6329ac77bb90cc4e7bec9f84e901ed1b1928a6818b8f54e97fa953d576",
+      "source": {
+        "revision": "decc34690bdea4227d9a588b9971722a473318b8",
+        "path": "README.md",
+        "sha256": "c0d4b4f30fb8274389c60deb029296523f5a97aac40c43baaea2dba0d3572cae",
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "Section Seven, page twenty-two, the second identity of Conjecture Thirteen, Equation Seven dot Twenty.",
+        "prior_credit": "The three authors prove the base evaluation and several fixed-parameter cases in Theorem Twelve, as identified in the remark following Conjecture Thirteen."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a rational upper argument $a$ and an integer lower index $p$, use the generalized binomial coefficient\n\n$$\n\\binom{a}{p}=\n\\begin{cases}\n\\displaystyle\\frac{\\prod_{k=0}^{p-1}(a-k)}{p!}, & p\\ge 0,\\\\[4pt]\n0, & p<0.\n\\end{cases}\n$$\n\nFor integer shifts $\\alpha,\\beta,\\gamma,\\delta$, define the determinant\n\n$$\nE_{\\alpha,\\beta,\\gamma,\\delta}(n)=\n\\det_{0\\le i,j<n}\\!\\left[\n 3^{i+\\beta}\\binom{i+3j+\\gamma}{3j+\\alpha}\n +\\binom{-i+3j+\\delta}{3j+\\alpha}\n\\right].\n$$\n\nWrite $\\Gamma$ for the Euler gamma function. For the nonnegative integer $x$ and an integer $m$, define\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3\\,\\Gamma(i)\\Gamma(4i-3)\\Gamma(4i-2)}\n{2\\,\\Gamma(3i-2)^2\\Gamma(3i-1)},\n\\qquad\n\\mu_m(x)=\n\\begin{cases}\n2, & 3\\mid (x-m),\\\\\n1, & 3\\nmid (x-m).\n\\end{cases}\n$$\n\nShow that for every nonnegative integer $x$ and every positive integer $n$ with $n\\ge x$,\n\n$$\nE_{1,x,1-x,1-3x}(n)=\n2\\mu_2(x)\\Xi(x)(-1)^{\\left\\lfloor (x+2)/3\\right\\rfloor}\n\\prod_{i=1}^{n}\n\\frac{2^{i-2}\\Gamma(4i-1)\\Gamma(i/3)}\n{3\\,\\Gamma(3i-1)\\Gamma(4i/3)}.\n$$\n\nEmpty products are $1$. All gamma arguments appearing in the products are positive. To express the same identity over $\\mathbb{Q}$, use $\\Gamma(k)=(k-1)!$ for positive integers $k$ and $\\Gamma(a+i)/\\Gamma(a)=(a)_i$ for $a>0$ and $i\\ge 0$, where $(a)_i=\\prod_{h=0}^{i-1}(a+h)$. Thus\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3(i-1)!(4i-4)!(4i-3)!}\n{2\\bigl((3i-3)!\\bigr)^2(3i-2)!}.\n$$\n\nThe rational factor in the product indexed from one to the order of the determinant is\n\n$$\n\\frac{2^{i-2}(4i-2)!}{3(3i-2)!\\,(i/3)_i}.\n$$",
+          "title": "The second product conjecture for a shifted base-three determinant",
+          "value": "The conjecture would give one explicit product for a full family of shifted binomial determinants with base three and would extend the fixed-parameter evaluations proved in the paper."
+        },
+        "zh": {
+          "statement": "对有理上参数 $a$ 和整数下指标 $p$，使用如下广义二项式系数\n\n$$\n\\binom{a}{p}=\n\\begin{cases}\n\\displaystyle\\frac{\\prod_{k=0}^{p-1}(a-k)}{p!}, & p\\ge 0,\\\\[4pt]\n0, & p<0.\n\\end{cases}\n$$\n\n对整数位移参数 $\\alpha,\\beta,\\gamma,\\delta$，定义行列式\n\n$$\nE_{\\alpha,\\beta,\\gamma,\\delta}(n)=\n\\det_{0\\le i,j<n}\\!\\left[\n 3^{i+\\beta}\\binom{i+3j+\\gamma}{3j+\\alpha}\n +\\binom{-i+3j+\\delta}{3j+\\alpha}\n\\right].\n$$\n\n记 $\\Gamma$ 为欧拉伽马函数。对非负整数 $x$ 和整数 $m$，定义\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3\\,\\Gamma(i)\\Gamma(4i-3)\\Gamma(4i-2)}\n{2\\,\\Gamma(3i-2)^2\\Gamma(3i-1)},\n\\qquad\n\\mu_m(x)=\n\\begin{cases}\n2, & 3\\mid (x-m),\\\\\n1, & 3\\nmid (x-m).\n\\end{cases}\n$$\n\n证明对每个非负整数 $x$ 以及每个满足 $n\\ge x$ 的正整数 $n$，均有\n\n$$\nE_{1,x,1-x,1-3x}(n)=\n2\\mu_2(x)\\Xi(x)(-1)^{\\left\\lfloor (x+2)/3\\right\\rfloor}\n\\prod_{i=1}^{n}\n\\frac{2^{i-2}\\Gamma(4i-1)\\Gamma(i/3)}\n{3\\,\\Gamma(3i-1)\\Gamma(4i/3)}.\n$$\n\n空乘积等于 $1$。乘积中出现的伽马函数自变量均为正数。对正整数 $k$ 有 $\\Gamma(k)=(k-1)!$，而对 $a>0$、整数 $i\\ge 0$，有 $\\Gamma(a+i)/\\Gamma(a)=(a)_i$，其中 $(a)_i=\\prod_{h=0}^{i-1}(a+h)$。据此可在有理数域 $\\mathbb{Q}$ 上表达同一恒等式，其中\n\n$$\n\\Xi(x)=\\prod_{i=2}^{x}\n\\frac{3(i-1)!(4i-4)!(4i-3)!}\n{2\\bigl((3i-3)!\\bigr)^2(3i-2)!}.\n$$\n\n从一乘到行列式阶数的乘积中，每一项的有理数形式为\n\n$$\n\\frac{2^{i-2}(4i-2)!}{3(3i-2)!\\,(i/3)_i}.\n$$",
+          "title": "底数为三的移位行列式的第二个乘积公式猜想",
+          "value": "这一猜想为一整族以三为底数的移位二项式行列式给出显式乘积，并推广论文中已经证明的固定参数求值。"
+        }
+      }
+    }
+  }
 }
